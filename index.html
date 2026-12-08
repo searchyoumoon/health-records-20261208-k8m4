@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f9">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>影像档案</title>
+  <meta name="description" content="输入查看密码，按分组浏览影像截图与检查报告。">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./app.js?v=2" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>影像档案</span></div>
+    <span class="header-label" id="headerLabel">私密影像空间</span>
+    <button id="lockButton" class="quiet-button" hidden>锁定档案</button>
+  </header>
+
+  <main id="gate" class="gate">
+    <section class="unlock-card" aria-labelledby="unlockTitle">
+      <div class="lock-symbol" aria-hidden="true"><span></span></div>
+      <p class="eyebrow">您的影像，妥善保存</p>
+      <h1 id="unlockTitle">查看影像档案</h1>
+      <p class="intro">输入查看密码，打开影像与检查报告。</p>
+      <div class="archive-facts"><span><strong>8</strong>组影像</span><span><strong>141</strong>张截图</span><span><strong>12</strong>份报告</span></div>
+      <form id="unlockForm">
+        <label for="password">查看密码</label>
+        <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入查看密码" required spellcheck="false" autocapitalize="characters" aria-describedby="gateMessage"><button type="button" id="togglePassword" aria-label="显示查看密码">显示</button></div>
+        <p id="gateMessage" class="form-message" role="status" aria-live="polite"></p>
+        <button type="submit" id="unlockButton" class="primary-button">解锁查看</button>
+      </form>
+      <p class="gate-help">请向分享者获取查看密码。</p>
+    </section>
+    <p class="gate-footer">按原顺序整理 · 保留原始截图</p>
+  </main>
+
+  <nav id="contentTabs" class="content-tabs" aria-label="档案内容" hidden>
+    <button id="imagesTab" type="button" aria-current="true">影像图片 <span>141 张</span></button>
+    <button id="reportsTab" type="button" aria-current="false">检查报告 <span>12 份</span></button>
+  </nav>
+  <main id="gallery" class="gallery" hidden>
+    <aside class="sidebar" aria-label="影像分组">
+      <div class="sidebar-heading"><h2 id="directoryTitle">分组目录</h2><span id="directoryCount">8 组</span></div>
+      <nav id="groupList" class="group-list" aria-label="选择分组"></nav>
+      <div class="sidebar-note"><span class="note-line"></span><p>影像与报告，一处留存。</p><span>141 张截图 · 12 份报告</span></div>
+    </aside>
+    <section class="viewer" aria-labelledby="groupTitle">
+      <div class="viewer-heading"><div><p class="eyebrow" id="seriesLabel"></p><h1 id="groupTitle"></h1></div><span class="image-position" id="position"></span></div>
+      <div id="reportTools" class="report-tools" hidden><span>上下滚动查看完整报告</span><button id="reportZoomButton" class="step-button" type="button">放大阅读</button></div>
+      <div id="imageStage" class="image-stage" aria-busy="false">
+        <img id="mainImage" alt="" draggable="false">
+        <div id="stageStatus" class="stage-status" role="status" aria-live="polite"><span class="spinner"></span><span id="stageText">正在加载图片</span><button id="retryButton" class="retry-button" hidden>重新加载</button></div>
+        <button id="zoomButton" class="zoom-button">放大查看</button>
+      </div>
+      <div class="viewer-controls"><button id="previousButton" class="step-button">上一张</button><label class="range-control"><span class="sr-only">切换图片</span><input id="imageRange" type="range" min="1" max="3" value="1"><span id="rangeLabel">1 / 3</span></label><button id="nextButton" class="step-button">下一张</button></div>
+      <div class="strip-heading"><h2 id="stripTitle">本组图片</h2><span>点击缩略图切换</span></div>
+      <div id="thumbnailList" class="thumbnail-list" aria-label="本组图片缩略图"></div>
+      <p id="viewerNote" class="viewer-note">手机可左右轻扫切换图片，也可点击“放大查看”。</p>
+    </section>
+  </main>
+
+  <dialog id="zoomDialog" class="zoom-dialog" aria-label="放大查看图片">
+    <div class="zoom-header"><span id="zoomTitle">放大查看</span><button id="closeZoom" class="light-button">关闭</button></div>
+    <div id="zoomViewport" class="zoom-viewport"><img id="zoomImage" alt="放大的影像截图"></div>
+    <div class="zoom-controls"><button id="resetZoom" class="light-button">适应屏幕</button><label><span>缩放</span><input id="zoomRange" type="range" min="1" max="3" step="0.1" value="1"></label><span id="zoomValue">100%</span></div>
+  </dialog>
+</body>
+</html>
+
